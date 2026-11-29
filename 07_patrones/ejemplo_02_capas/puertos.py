@@ -1,0 +1,23 @@
+"""Puertos: lo que la aplicación necesita del exterior. Solo contratos."""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+from dominio import Pedido, Producto
+
+
+class RepositorioProductos(Protocol):
+    def guardar(self, producto: Producto) -> None: ...
+    def obtener(self, producto_id: int) -> Producto | None: ...
+    def listar(self) -> list[Producto]: ...
+
+
+class RepositorioPedidos(Protocol):
+    def guardar(self, pedido: Pedido) -> None: ...
+    def obtener(self, pedido_id: int) -> Pedido | None: ...
+    def listar(self) -> list[Pedido]: ...
+
+
+class Notificador(Protocol):
+    def enviar(self, destino: str, mensaje: str) -> None: ...

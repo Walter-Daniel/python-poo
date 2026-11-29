@@ -1,0 +1,79 @@
+@base = http://127.0.0.1:8000
+
+### Salud
+GET {{base}}/salud
+
+### Crear producto
+POST {{base}}/productos
+Content-Type: application/json
+
+{
+  "nombre": "Teclado",
+  "precio": "49.90",
+  "moneda": "EUR",
+  "stock": 5
+}
+
+### Listar productos
+GET {{base}}/productos
+
+### Obtener producto
+GET {{base}}/productos/1
+
+### Reponer stock
+POST {{base}}/productos/1/reponer
+Content-Type: application/json
+
+{
+  "cantidad": 10
+}
+
+### Crear pedido
+POST {{base}}/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "ana@correo.com"
+}
+
+### Agregar línea
+POST {{base}}/pedidos/1/lineas
+Content-Type: application/json
+
+{
+  "producto_id": 1,
+  "cantidad": 3
+}
+
+### Quitar línea
+DELETE {{base}}/pedidos/1/lineas/1
+
+### Total con descuento
+GET {{base}}/pedidos/1/total
+
+### Confirmar (descuenta stock)
+POST {{base}}/pedidos/1/confirmar
+
+### Enviar
+POST {{base}}/pedidos/1/enviar
+
+### Entregar
+POST {{base}}/pedidos/1/entregar
+
+### Cancelar (devuelve stock si estaba confirmado)
+POST {{base}}/pedidos/1/cancelar
+
+### Listar pedidos
+GET {{base}}/pedidos
+
+### Error esperado: producto inexistente (404)
+GET {{base}}/productos/999
+
+### Error esperado: confirmar pedido vacío (400)
+POST {{base}}/pedidos
+Content-Type: application/json
+
+{"cliente": "vacio@correo.com"}
+
+###
+POST {{base}}/pedidos/2/confirmar
