@@ -20,7 +20,7 @@ class Termometro:
         return cls(kelvin - 273.15)
 
     def __repr__(self) -> str:
-        return f"Temperatura: {self.celsius!r} c°"
+        return f"Termometro(celsius={self.celsius!r})"
 
 class Producto:
 
@@ -29,11 +29,11 @@ class Producto:
         self.precio = precio
         self.stock = stock
 
-    def valor_intervalo(self) -> float:
+    def valor_inventario(self) -> float:
         return self.precio *  self.stock
 
     def hay_stock(self, cantidad: int) -> bool:
-        return cantidad > 0
+        return self.stock >= cantidad
 
     @classmethod
     def desde_dict(cls, datos: dict[str, str | float | int]) -> Producto:
@@ -44,7 +44,7 @@ class Producto:
                         )
 
     def __repr__(self) -> str:
-        return f"Producto( nombre = {self.nombre!r}, precio = {self.precio!r}, stock = {self.stock!r}"
+        return f"Producto(nombre={self.nombre!r}, precio={self.precio!r}, stock={self.stock!r})"
 
 class ContadorInstancias:
     _total = 0
@@ -80,7 +80,10 @@ class Rectangulo:
         return cls(base = lado, altura= lado)
 
     def escalar(self, factor: float) -> Rectangulo:
-        return Rectangulo(base = factor * self.base, altura= factor * self.altura)
+        return Rectangulo(base=factor*self.base, altura=factor*self.altura)
+
+    def __repr__(self) -> str:
+        return f"Rectangulo(base={self.base}, altura={self.altura})"
 
 class CuentaBancaria:
 
@@ -89,10 +92,16 @@ class CuentaBancaria:
         self.saldo = saldo
 
     def depositar(self, monto: float) -> float:
+        if not self.es_monto_valido(monto): 
+            raise ValueError("mayor que cero")    
         self.saldo += monto
         return self.saldo
 
     def retirar(self, monto: float) -> float:
+        if not self.es_monto_valido(monto): 
+            raise ValueError("El monto debe ser mayor a cero") 
+        if monto > self.saldo:
+            raise ValueError("Saldo insuficiente")
         self.saldo -= monto
         return self.saldo
 
